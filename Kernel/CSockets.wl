@@ -12,11 +12,13 @@ $CSockets::usage =
 
 
 CSocketOpen::usage =
-"CSocketOpen[\"tcp://localhost:8080\"] opens a TCP listener. Use a udp:// address to bind a UDP socket. CSocketOpen[host, port, protocol] also accepts the address parts separately.";
+"CSocketOpen[\"tcp://localhost:8080\"] opens a TCP listener. Use a udp:// address to bind a UDP socket.
+CSocketOpen[host, port, protocol] also accepts the address parts separately.";
 
 
 CSocketConnect::usage =
-"CSocketConnect[\"tcp://localhost:8080\"] connects to a TCP server. Use a udp:// address to select a UDP peer. CSocketConnect[host, port, protocol] also accepts the address parts separately. The \"Wait\" option defaults to True.";
+"CSocketConnect[\"tcp://localhost:8080\"] connects to a TCP server. Use a udp:// address to select a UDP peer.
+CSocketConnect[host, port, protocol] also accepts the address parts separately. The \"Wait\" option defaults to True.";
 
 
 CSocketObject::usage =
@@ -27,8 +29,9 @@ CSocketHandler::usage =
 "CSocketHandler[] mutable handler object.";
 
 
-CSocketHandle::usage =
-"CSocketHandle[registry] polls once with zero timeout, dispatches ready events, updates the socket registry in place, and returns the events. CSocketHandle[] uses $CSockets.";
+CSocketsHandle::usage =
+"CSocketsHandle[registry] polls once with zero timeout, dispatches ready events, updates the socket registry in place, and returns the events.
+CSocketsHandle[] uses $CSockets.";
 
 
 Begin["`Private`"];
@@ -299,10 +302,10 @@ socketBindings[bindings_List] :=
 Association[Map[Replace[#, {socket_CSocketObject, handler_} :> (socket -> handler)]&, bindings]];
 
 
-SetAttributes[CSocketHandle, HoldFirst];
+SetAttributes[CSocketsHandle, HoldFirst];
 
 
-CSocketHandle[registry_Symbol: $CSockets] :=
+CSocketsHandle[registry_Symbol: $CSockets] :=
 Catch @ handleSockets[registry];
 
 
