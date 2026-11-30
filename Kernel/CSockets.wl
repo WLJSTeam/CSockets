@@ -76,19 +76,24 @@ Options[CSocketConnect] = {
 
 
 CSocketConnect[address__, OptionsPattern[]] /; addressQ[address] :=
-Catch @ connectSocket[OptionValue["Wait"], address];
-
-
-connectSocket[wait_, address__] :=
-Module[{destination, socketId},
+Catch @ With[{
+    addressAssoc = splitAddress[address],
+    wait = OptionValue["Wait"]}, {
+    host = addressAssoc["Host"],
+    port = addressAssoc["Port"],
+    family = addressAssoc["Family"],
+    protocol = addressAssoc["Protocol"]}, {
+    socketId = createSocket[family, protocol]
+},
     optionValidQ["Wait", wait, BooleanQ];
-    destination = splitAddress[address];
-    socketId = createSocket[destination["Family"], destination["Protocol"]];
 
     If[!wait, toNonBlocking[socketId]];
-    connect[socketId, destination["Host"], destination["Port"]];
+
+    connect[socketId, host, port];
+
     If[!wait, toBlocking[socketId]];
 
+    (*Return*)
     CSocketObject[socketId]
 ];
 
